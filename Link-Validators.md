@@ -1,4 +1,4 @@
-#Link Validators
+# Link Validators
 
 There is a `LinkValidatorAttributes` protocol provided which is a subprotocol of `TextSelectionValidator`. It provides extra control for displaying selectable links. 
 
