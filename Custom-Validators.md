@@ -1,6 +1,6 @@
-#Custom Validators
+# Custom Validators
 
-##TextSelectionValidator
+## TextSelectionValidator
 Below is the `TextSelectionValidator` protocol that a custom validator must conform to:
 
 ```swift
@@ -14,18 +14,18 @@ public protocol TextSelectionValidator: TextSelectionAppearance {
 }
 ```
 
-####Required
+#### Required
 
 * `func validate(text: String) -> Bool`: A method that determines whether or not text is valid.
 * `identifier: String` is a unique identifier similar to a reuse identifier for collection view cells
 
-####Optional
+#### Optional
 
 * `selectionAttributes: [String: Any]?` are attributes that will be used to create an attributed string. This is optionally overridable if you want custom styling for the selectable text. Defaults to `nil`.
 * `replacementText: String?` is an optionally overridable property that supplies text that will replace the valid text in a string. This allows you to create hyperlinkable text even if you are validating a URL.
 
 
-##Example
+## Example
 
 Below is an example of how to create a validator that matches specific prefixes.
 
@@ -53,20 +53,20 @@ public struct PrefixValidator: TextSelectionValidator {
 }
 ```
 
-##Other Protocols
+## Other Protocols
 
-###ContainerTextSelectionValidator
+### ContainerTextSelectionValidator
 
 `ContainerTextSelectionValidator` acts as a wrapper over an instance conforming to `TextSelectionValidator`. There is a `ContainerValidator` `struct` provided that implements this protocol.
 
-#####Required
+##### Required
 
 * `validator: TextSelectionValidator` is the validator that is wrapped.
 
-###CompositeTextSelectionValidator
+### CompositeTextSelectionValidator
 
 `CompositeTextSelectionValidator` acts as a wrapper over multiple instances conforming to `TextSelectionValidator`. There is a `CompositeValidator` `struct` provided that implements this protocol.
 
-#####Required
+##### Required
 
 * `validators: [TextSelectionValidator]` is the array of validators that is wrapped.
